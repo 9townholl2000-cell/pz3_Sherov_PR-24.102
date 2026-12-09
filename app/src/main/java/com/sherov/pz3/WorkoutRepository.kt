@@ -7,4 +7,10 @@ class WorkoutRepository {
         Workout("Приседания", 10),
         Workout("Отжимания", 8)
     )
+
+    /** Находит тренировку по названию без учёта регистра. */
+    fun find(name: String): Workout? = workouts.find { it.name.equals(name, ignoreCase = true) }
+
+    /** Самая длинная тренировка. */
+    fun longest(): Workout? = workouts.maxByOrNull { it.minutes }
 }
