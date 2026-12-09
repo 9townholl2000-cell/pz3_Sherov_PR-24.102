@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = WorkoutRepository().workouts.joinToString { it.name },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
